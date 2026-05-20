@@ -109,7 +109,7 @@ Deve listar `JARBAS-method` (ou `JARBAS-method:*` se via AIOX).
 @jarbas
 ```
 
-Esperado: greeting de Joseph com comandos `*joseph-*`.
+Esperado: greeting de JARBAS com comandos `*jarbas-*`.
 
 ```
 *jarbas-help
