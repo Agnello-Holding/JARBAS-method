@@ -1,0 +1,109 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Workflow: full-dossier
+# Squad: JARBAS-method
+# Trigger: *jarbas-read <livro> [densidade]
+# ═══════════════════════════════════════════════════════════════════════════════
+
+workflow:
+  name: full-dossier
+  display_name: "Full Strategic Dossier Pipeline"
+  version: "1.0.0"
+  description: |
+    Pipeline completo · do livro ao dossiê cognitivo de 8 camadas.
+    Sequencia os 7 agentes do squad com handoffs validados.
+
+  trigger:
+    command: "*jarbas-read"
+    args:
+      - {name: book, required: true}
+      - {name: density, required: false, default: "auto"}
+
+  estimated_total_time: "45-90 min (dependendo do livro)"
+
+steps:
+  - step: 1
+    name: "Triage"
+    agent: jarbas-kernel
+    actions: [validate input, confirm book identity, ask missing context]
+
+  - step: 2
+    name: "Mapear estrutura"
+    agent: structure-mapper
+    task: tasks/map-book-structure.md
+    output: outputs/{book-slug}/book-structure-map.yaml
+
+  - step: 3
+    name: "Extrair conceitos-chave"
+    agent: source-extractor
+    task: tasks/extract-key-concepts.md
+    output: outputs/{book-slug}/CONCEITOS-CHAVE.md
+
+  - step: 4
+    name: "Decodificar modo de pensar + operar"
+    agent: pattern-decoder
+    tasks:
+      - tasks/decode-thinking-mode.md
+      - tasks/decode-operating-mode.md
+    outputs:
+      - outputs/{book-slug}/MODO-DE-PENSAR.md
+      - outputs/{book-slug}/MODO-DE-OPERAR.md
+
+  - step: 5
+    name: "Cruzamentos + diálogos imaginários"
+    agent: cross-referencer
+    tasks:
+      - tasks/cross-reference-authors.md
+      - tasks/compose-imaginary-dialogues.md
+    outputs:
+      - outputs/{book-slug}/COMPARACOES-CRUZADAS.md
+      - outputs/{book-slug}/DIALOGOS-IMAGINARIOS.md
+
+  - step: 6
+    name: "Camada arquetípica"
+    agent: archetype-weaver
+    task: tasks/weave-archetypal-layer.md
+    output: outputs/{book-slug}/CAMADA-ARQUETIPICA.md
+
+  - step: 7
+    name: "Quality gate por camada"
+    agent: quality-warden
+    task: tasks/quality-check.md
+    loop: per_layer
+    on_veto: route back · max retries 2
+
+  - step: 8
+    name: "Compor dossiê final"
+    agent: jarbas-kernel
+    task: tasks/compose-strategic-dossier.md
+    outputs:
+      - outputs/{book-slug}/{date}/MAPA-LEITURA.md
+      - outputs/{book-slug}/{date}/NOTAS-ESTRATEGICAS.md (template)
+      - bundle all 8 files in {date}/
+
+  - step: 9
+    name: "Entrega ao leitor"
+    agent: jarbas-kernel
+    action: present dossier + metrics + next steps
+
+quality_gates:
+  enforced_by: quality-warden
+  blocks: step 8 until all layers PASS
+
+outputs_structure: |
+  outputs/{book-slug}/
+  ├── book-structure-map.yaml
+  └── {date}/
+      ├── MAPA-LEITURA.md
+      ├── CONCEITOS-CHAVE.md
+      ├── MODO-DE-PENSAR.md
+      ├── MODO-DE-OPERAR.md
+      ├── COMPARACOES-CRUZADAS.md
+      ├── DIALOGOS-IMAGINARIOS.md
+      ├── CAMADA-ARQUETIPICA.md
+      └── NOTAS-ESTRATEGICAS.md  # template pro leitor
+
+credit:
+  workflow_by: "Jhonas Agnello · Holding AGNELLO"
+  squad: JARBAS-method v1.0
+  repository: https://github.com/Agnello-Holding/JARBAS-method
+  license: MIT

@@ -1,0 +1,33 @@
+# Outputs gerados pelo método (dossiês cognitivos pessoais)
+outputs/
+*.local.md
+NOTAS-ESTRATEGICAS-*.md  # notas pessoais não vão pro repo público
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (caso futuro CLI)
+node_modules/
+*.log
+.env
+.env.local
+
+# Python (caso futuro scripts)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Drive sync artifacts
+.tmp.driveupload/
+.tmp.drivedownload/

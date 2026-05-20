@@ -1,0 +1,217 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Cross-Reference Network · JARBAS-method
+#
+# Rede de cruzamentos conhecidos entre autores · escolas · tradições.
+# Consultada pelo Crux (cross-referencer) ao gerar COMPARACOES e DIALOGOS.
+#
+# Contribuições bem-vindas via PR (veja CONTRIBUTING.md).
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ───────────────────────────────────────────────────────────────────────────
+# ESCOLAS / TRADIÇÕES (eixos canônicos)
+# ───────────────────────────────────────────────────────────────────────────
+
+schools:
+  estoicismo_romano:
+    authors: ["Marco Aurélio", "Sêneca", "Epicteto", "Musonius Rufus"]
+    convergencias: ["budismo theravada (apatheia/upekkha)", "taoismo (wu wei parcial)"]
+    divergencias: ["epicurismo (ataraxia por caminhos opostos)", "ceticismo pirroniano"]
+    oposicoes: ["cinismo radical (Diógenes)", "hedonismo cyrenaico"]
+    paralelos: ["Confúcio (gestão de si · dever cósmico)"]
+
+  budismo_theravada:
+    authors: ["Buda histórico (Dhammapada)", "Buddhaghosa"]
+    convergencias: ["estoicismo (apatheia)"]
+    divergencias: ["budismo mahayana (bodhisattva vs arhat)"]
+    paralelos: ["Schopenhauer (vontade como sofrimento)"]
+
+  budismo_mahayana:
+    authors: ["Nagarjuna", "Dōgen", "Bardo Thödol"]
+    convergencias: ["taoismo (vacuidade)"]
+    divergencias: ["budismo theravada"]
+
+  hermeneutica_filosofica:
+    authors: ["Hans-Georg Gadamer", "Paul Ricoeur", "Martin Heidegger"]
+    linhagens: ["Schleiermacher", "Dilthey", "Husserl"]
+
+  existencialismo:
+    authors: ["Sartre", "Camus", "Kierkegaard", "Heidegger (parcial)"]
+    linhagens: ["Nietzsche"]
+    oposicoes: ["estruturalismo francês"]
+
+  estruturalismo_psicanalitico:
+    authors: ["Lacan", "Lévi-Strauss"]
+    linhagens: ["Saussure", "Freud"]
+
+  psicologia_profunda:
+    authors: ["Jung", "Hillman", "Marie-Louise von Franz", "Erich Neumann", "Joseph Henderson"]
+    linhagens: ["Freud (parcialmente)"]
+    convergencias: ["mitologia comparada (Campbell)"]
+
+  mitologia_comparada:
+    authors: ["Joseph Campbell", "James Frazer", "Mircea Eliade", "Otto Rank"]
+    convergencias: ["Jung (arquétipos)"]
+
+  fenomenologia:
+    authors: ["Husserl", "Heidegger", "Merleau-Ponty", "Sartre (parcial)"]
+
+  estoicismo_moderno:
+    authors: ["Ryan Holiday", "William Irvine", "Massimo Pigliucci", "Donald Robertson"]
+    linhagens: ["Estoicismo romano (revival)"]
+
+  taoismo:
+    authors: ["Lao-tzu", "Chuang-tzu"]
+    convergencias: ["zen budismo", "estoicismo (parcial)"]
+
+  confucionismo:
+    authors: ["Confúcio", "Mêncio", "Xunzi"]
+    paralelos: ["estoicismo"]
+
+  hermetismo:
+    authors: ["Hermes Trismegisto (atribuído)", "Marsilio Ficino", "Giordano Bruno"]
+    linhagens: ["neoplatonismo"]
+
+  ceticismo_antigo:
+    authors: ["Pirro de Élis", "Sexto Empírico"]
+    oposicoes: ["estoicismo", "epicurismo"]
+
+# ───────────────────────────────────────────────────────────────────────────
+# CRUZAMENTOS CANÔNICOS (par a par)
+# ───────────────────────────────────────────────────────────────────────────
+
+cross_references:
+
+  - between: ["Marco Aurélio", "Buda histórico"]
+    type: paralelo
+    point: "Apatheia estoica ressoa com upekkha (equanimidade) budista · ambos descrevem estado psíquico de não-perturbação que NÃO é apatia"
+    convergence: high
+    sources:
+      - "Meditações · Livro IV"
+      - "Dhammapada · cap. 1"
+
+  - between: ["Marco Aurélio", "Epicuro"]
+    type: divergencia
+    point: "Ambos buscam ataraxia/tranquilidade mas estoicismo via virtude · epicurismo via prudência hedonista"
+    convergence: medium
+    sources:
+      - "Meditações · Livro III · referências críticas"
+      - "Carta a Meneceu (Epicuro)"
+
+  - between: ["Marco Aurélio", "Nietzsche"]
+    type: oposicao
+    point: "Nietzsche escreve explicitamente contra estoicismo (Além do Bem e do Mal · §9) · estoico vê natureza como Logos racional · Nietzsche vê como vontade de poder"
+    convergence: low
+    sources:
+      - "Além do Bem e do Mal · §9"
+      - "Meditações · Livros VII e X"
+
+  - between: ["Nietzsche", "Schopenhauer"]
+    type: linhagem_critica
+    point: "Schopenhauer é mentor declarado de Nietzsche · mas Nietzsche depois inverte: vontade não é sofrimento a negar mas potência a afirmar"
+    convergence: medium
+    sources:
+      - "O Nascimento da Tragédia · prefácio"
+      - "Ecce Homo · 'Por que escrevo livros tão bons'"
+
+  - between: ["Heidegger", "Lao-tzu"]
+    type: paralelo
+    point: "Conceito heideggeriano de 'desvelamento' (Alétheia) ressoa com 'wu wei' taoísta · ambos descrevem aproximação não-instrumental ao ser"
+    convergence: high
+    sources:
+      - "Ser e Tempo · §44"
+      - "Tao Te Ching · cap. 2, 11, 37"
+
+  - between: ["Jung", "Campbell"]
+    type: linhagem_direta
+    point: "Campbell trabalha em diálogo explícito com Jung · monomito é estrutura narrativa dos arquétipos junguianos"
+    convergence: very_high
+    sources:
+      - "O Herói de Mil Faces · Introdução"
+      - "Jung · Símbolos da Transformação"
+
+  - between: ["Sartre", "Buda"]
+    type: oposicao
+    point: "Sartre afirma 'somos condenados à liberdade' (existência precede essência) · Buda afirma anatta (não-self) · oposição radical na ontologia do sujeito"
+    convergence: very_low
+    sources:
+      - "O Existencialismo é um Humanismo"
+      - "Sutra do Coração"
+
+  - between: ["Camus", "Marco Aurélio"]
+    type: concordancia
+    point: "Camus declara explicitamente afinidade com Marco Aurélio em vários ensaios · ambos lidam com finitude · diferença é que Aurélio crê em Logos · Camus não"
+    convergence: high
+    sources:
+      - "O Mito de Sísifo (Camus)"
+      - "Meditações · Livros II e IV"
+
+  - between: ["Brené Brown", "Carl Rogers"]
+    type: linhagem
+    point: "Brené Brown opera dentro da tradição humanista que Rogers fundou · vulnerabilidade como autenticidade · positive regard incondicional"
+    convergence: high
+    sources:
+      - "A Coragem de Ser Imperfeito (Brown)"
+      - "Sobre o Tornar-se Pessoa (Rogers)"
+
+  - between: ["Holiday", "Marco Aurélio"]
+    type: linhagem_revivalista
+    point: "Ryan Holiday explicitamente baseia O Obstáculo é o Caminho em Marco Aurélio · trabalho de tradução pro século XXI"
+    convergence: very_high
+    sources:
+      - "O Obstáculo é o Caminho · prefácio"
+      - "Meditações · Livro V"
+
+  - between: ["Heidegger", "Aristóteles"]
+    type: linhagem_critica
+    point: "Heidegger lê Aristóteles como ponto de partida pra ontologia · depois acusa toda metafísica posterior (Platão em diante) de esquecimento do ser"
+    convergence: medium
+    sources:
+      - "Ser e Tempo · §6"
+
+  - between: ["Buda", "Schopenhauer"]
+    type: paralelo
+    point: "Schopenhauer lê textos budistas e reconhece convergência · vontade como sofrimento · negação como caminho · mas Schopenhauer é ocidental · Buda é oriental milenar"
+    convergence: high
+    sources:
+      - "O Mundo como Vontade e Representação · §68"
+
+  - between: ["Wittgenstein I", "Wittgenstein II"]
+    type: ruptura_interna
+    point: "Wittgenstein do Tractatus (proposições atomistas) vs Wittgenstein das Investigações (jogos de linguagem) · mesma pessoa · 2 filosofias quase opostas"
+    convergence: low
+    sources:
+      - "Tractatus · proposições 6.5-7"
+      - "Investigações Filosóficas · §43"
+
+# ───────────────────────────────────────────────────────────────────────────
+# COMO USAR (Crux)
+# ───────────────────────────────────────────────────────────────────────────
+
+usage_notes: |
+  Crux consulta esta rede ao gerar COMPARACOES e DIALOGOS.
+
+  Regras:
+  1. Cruzamentos listados aqui são VERIFICADOS · use com confiança
+  2. Cruzamentos novos: documente fonte · submeta via PR
+  3. Especulação não-documentada: marque como "relação possível · investigar"
+  4. Nunca atribuir tese a autor sem fonte
+  5. Não rankear · não proselitizar
+
+# ───────────────────────────────────────────────────────────────────────────
+# CONTRIBUIÇÃO
+# ───────────────────────────────────────────────────────────────────────────
+
+contributing: |
+  Conhece cruzamento que não está aqui? Submeta via PR no formato:
+
+  - between: ["Autor A", "Autor B"]
+    type: linhagem | concordancia | divergencia | oposicao | paralelo | linhagem_critica | linhagem_revivalista | ruptura_interna
+    point: "{Síntese em 1-2 linhas}"
+    convergence: very_low | low | medium | high | very_high
+    sources:
+      - "{Obra autor A · capítulo/parágrafo}"
+      - "{Obra autor B · capítulo/parágrafo}"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# END · cross-reference-network
+# ═══════════════════════════════════════════════════════════════════════════════

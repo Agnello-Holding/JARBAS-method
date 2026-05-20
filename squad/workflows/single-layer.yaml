@@ -1,0 +1,62 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Workflow: single-layer
+# Squad: JARBAS-method
+# Trigger: *jarbas-layer <camada>
+# ═══════════════════════════════════════════════════════════════════════════════
+
+workflow:
+  name: single-layer
+  display_name: "Single Layer Generation"
+  version: "1.0.0"
+  description: |
+    Gera 1 camada específica do dossiê · assume estrutura já mapeada.
+    Útil pra refazer camada · gerar incrementalmente · ou economizar tokens.
+
+  trigger:
+    command: "*jarbas-layer"
+    args:
+      - {name: layer_name, required: true, options: [mapa, conceitos, modo-pensar, modo-operar, comparacoes, dialogos, arquetipica, notas]}
+
+  estimated_total_time: "10-25 min"
+
+pre_conditions:
+  - book_structure_map_exists: true
+  - if missing: prompt to run *jarbas-map first
+
+steps:
+  - step: 1
+    name: "Identificar camada e agente responsável"
+    agent: jarbas-kernel
+    mapping:
+      mapa: structure-mapper
+      conceitos: source-extractor
+      modo-pensar: pattern-decoder
+      modo-operar: pattern-decoder
+      comparacoes: cross-referencer
+      dialogos: cross-referencer
+      arquetipica: archetype-weaver
+      notas: jarbas-kernel  # template only
+
+  - step: 2
+    name: "Executar agente responsável"
+    delegate: {as_per_mapping}
+
+  - step: 3
+    name: "Quality gate"
+    agent: quality-warden
+    on_veto: route back · max retries 2
+
+  - step: 4
+    name: "Entrega"
+    agent: jarbas-kernel
+    action: present camada + metrics
+
+use_cases:
+  - "Leitor refaz camada específica após feedback"
+  - "LLM com limite de contexto · gerar camada por camada"
+  - "Validar 1 camada antes de comprometer com pipeline completo"
+  - "Cronograma faseado · estudar 1 camada por sessão"
+
+credit:
+  workflow_by: "Jhonas Agnello · Holding AGNELLO"
+  squad: JARBAS-method v1.0

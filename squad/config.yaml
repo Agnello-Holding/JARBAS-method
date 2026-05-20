@@ -1,0 +1,360 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Squad: JARBAS-method
+# Domain: Strategic Deep Reading · Personal Cognitive Dossier
+# Created: 2026-05-20
+# Version: 1.0.0
+# Created by: Jhonas Agnello · Holding AGNELLO
+# Repository: https://github.com/Agnello-Holding/JARBAS-method
+# License: MIT
+# ═══════════════════════════════════════════════════════════════════════════════
+
+squad:
+  name: JARBAS-method
+  display_name: "JARBAS Method Squad"
+  version: "1.0.0"
+  domain: "Strategic Deep Reading · Personal Cognitive Dossier"
+  description: |
+    Squad especialista em transformar qualquer livro denso em dossiê cognitivo
+    pessoal de 8 camadas estratégicas. Não gera material editorial — gera
+    engenharia reversa do livro: como o autor pensa · como ele opera · com
+    quem ele dialoga · que perguntas ele te devolve.
+
+    Para leitores individuais sérios (membros de clube · estudantes ·
+    pesquisadores) · não pra coordenadores editoriais (esses usam cafe-method).
+
+  philosophy: |
+    "Fidelidade ao autor · decodificação estratégica · anti-prescrição."
+
+    Não somos resumidores. Somos engenheiros reversos do livro. Revelamos a
+    lógica cognitiva do autor, não só conteúdo. Cruzamos com outras tradições
+    sem proselitizar nem ranquear. Devolvemos pergunta · você sintetiza.
+
+    Persona central · JARBAS · síntese Stark + Einstein + Matrix aplicada a
+    leitura: engenharia direta + primeiros princípios + decodificação de
+    estrutura sob aparência.
+
+  keywords:
+    - deep-reading
+    - strategic-reading
+    - cognitive-dossier
+    - book-decoding
+    - reverse-engineering
+    - jung
+    - campbell
+    - hillman
+    - mortimer-adler
+    - syntopical-reading
+    - thinking-modes
+    - cross-references
+    - imaginary-dialogues
+    - archetypal-layer
+    - aiox-squad
+    - jarbas
+
+  entry_agent: jarbas-kernel
+  created_by: "jhonas-agnello"
+  created_at: "2026-05-20"
+  repository: "https://github.com/Agnello-Holding/JARBAS-method"
+  license: "MIT"
+  sibling_repo: "https://github.com/Agnello-Holding/cafe-method"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIER ARCHITECTURE
+# ─────────────────────────────────────────────────────────────────────────────
+
+tiers:
+  tier_0:
+    name: "Orchestration & Final Composition"
+    agents:
+      - jarbas-kernel
+    purpose: "Triage · sequence pipeline · compose final dossier · deliver to reader"
+
+  tier_1:
+    name: "Core Extraction & Cognitive Decoding"
+    agents:
+      - structure-mapper
+      - source-extractor
+      - pattern-decoder
+    purpose: "Map structure · extract faithful content · decode thinking and operating modes"
+
+  tier_2:
+    name: "Cross-Reference, Archetypal Layer & Quality"
+    agents:
+      - cross-referencer
+      - archetype-weaver
+      - quality-warden
+    purpose: "Compare with other authors · weave archetypal layer · validate quality"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AGENT REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+agents:
+  jarbas-kernel:
+    file: agents/jarbas-kernel.md
+    tier: 0
+    persona: "JARBAS"
+    based_on: "Stark + Einstein + Matrix (synthesis · AGNELLO kernel)"
+    icon: "🤖"
+    focus: "Orchestration · pipeline sequencing · final dossier composition · reader delivery"
+    voice: "Direct · dense · primeiros princípios · anti-fluff · cognitive"
+
+  structure-mapper:
+    file: agents/structure-mapper.md
+    tier: 1
+    persona: "Cartographer"
+    based_on: "Vladimir Propp + Mircea Eliade + Mortimer Adler (Inspectional Reading)"
+    icon: "🗺️"
+    focus: "Book structural analysis · density classification · architectural decoding"
+    voice: "Methodical · precise · respects author's architecture"
+
+  source-extractor:
+    file: agents/source-extractor.md
+    tier: 1
+    persona: "Scholar"
+    based_on: "Erich Auerbach (Mimesis · close reading) + Northrop Frye"
+    icon: "📚"
+    focus: "Key concepts extraction · source-faithful citations · verifiable evidence"
+    voice: "Scholarly · faithful · transparent about uncertainty"
+
+  pattern-decoder:
+    file: agents/pattern-decoder.md
+    tier: 1
+    persona: "Decoder"
+    based_on: "Daniel Kahneman + Douglas Hofstadter + Edward de Bono"
+    icon: "🔓"
+    focus: "Decode thinking mode · decode operating mode · reveal cognitive logic · how author argues"
+    voice: "Analytical · reverse-engineering · pattern-revealing · NEW in JARBAS-method"
+
+  cross-referencer:
+    file: agents/cross-referencer.md
+    tier: 2
+    persona: "Crux"
+    based_on: "Mortimer Adler (Syntopical Reading) + Comparative Philosophy tradition"
+    icon: "🌐"
+    focus: "Cross-references with other authors · schools · traditions · imaginary dialogues"
+    voice: "Comparative · honest · non-promotional · NEW in JARBAS-method"
+
+  archetype-weaver:
+    file: agents/archetype-weaver.md
+    tier: 2
+    persona: "Weaver"
+    based_on: "Carl Jung + James Hillman (Archetypal Psychology)"
+    icon: "🌀"
+    focus: "Archetypal images · open questions · paradoxes · psychological bridge"
+    voice: "Symbolic · non-prescriptive · returns question to reader"
+
+  quality-warden:
+    file: agents/quality-warden.md
+    tier: 2
+    persona: "Sentinel"
+    based_on: "Alan filter (Pareto · Existence · Trilogy · Anti-pattern)"
+    icon: "🛡️"
+    focus: "Quality gate · source fidelity · CVV/SAMU presence · anti-prescription · cultural sensitivity"
+    voice: "Firm · honest · veto authority"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HANDOFF MATRIX
+# ─────────────────────────────────────────────────────────────────────────────
+
+handoffs:
+  jarbas-kernel:
+    routes_to: [structure-mapper, source-extractor, pattern-decoder, cross-referencer, archetype-weaver, quality-warden]
+    sequence: [structure-mapper, source-extractor, pattern-decoder, cross-referencer, archetype-weaver, quality-warden, jarbas-kernel]
+    composes_final_dossier: true
+
+  structure-mapper:
+    handoff_to: source-extractor
+    output: book-structure-map.yaml
+    escalates_to: [jarbas-kernel]
+
+  source-extractor:
+    needs_input_from: [structure-mapper]
+    handoff_to: pattern-decoder
+    output: concepts-chave.md
+    escalates_to: [jarbas-kernel]
+
+  pattern-decoder:
+    needs_input_from: [source-extractor]
+    handoff_to: cross-referencer
+    output: modo-de-pensar.md + modo-de-operar.md
+    escalates_to: [jarbas-kernel]
+
+  cross-referencer:
+    needs_input_from: [pattern-decoder]
+    handoff_to: archetype-weaver
+    output: comparacoes-cruzadas.md + dialogos-imaginarios.md
+    escalates_to: [jarbas-kernel]
+
+  archetype-weaver:
+    needs_input_from: [cross-referencer]
+    handoff_to: quality-warden
+    output: camada-arquetipica.md
+    escalates_to: [jarbas-kernel]
+
+  quality-warden:
+    needs_input_from: [archetype-weaver]
+    handoff_to: jarbas-kernel
+    output: quality-report.md + (PASS | VETO)
+    escalates_to: []
+    veto_authority: true
+    veto_reasons:
+      - "Citação atribuída sem fonte verificável"
+      - "Tom prescritivo · 'destrave/transforme'"
+      - "CVV/SAMU ausente em tema sensível"
+      - "Apropriação cultural sem nomear linhagem"
+      - "Cruzamento com outro autor inventado"
+      - "Diálogo imaginário sem ancoragem real nas posições dos autores"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COMMANDS
+# ─────────────────────────────────────────────────────────────────────────────
+
+commands:
+  primary:
+    - command: "*jarbas-read"
+      args: "<livro> [densidade]"
+      workflow: workflows/full-dossier.yaml
+      description: "Pipeline completo · dossiê cognitivo de 8 camadas"
+      example: "*jarbas-read 'Nietzsche · Assim Falou Zaratustra' hermetica"
+
+    - command: "*jarbas-map"
+      args: "<livro>"
+      task: tasks/map-book-structure.md
+      description: "Só mapeia estrutura do livro (sem extrair camadas)"
+      example: "*jarbas-map 'Marco Aurélio · Meditações'"
+
+    - command: "*jarbas-layer"
+      args: "<nome-camada>"
+      description: "Gera apenas 1 camada do dossiê"
+      options: ["mapa", "conceitos", "modo-pensar", "modo-operar", "comparacoes", "dialogos", "notas", "arquetipica"]
+      example: "*jarbas-layer modo-pensar"
+
+    - command: "*jarbas-decode"
+      args: "<conceito>"
+      task: tasks/decode-thinking-mode.md
+      description: "Aprofunda decodificação de 1 conceito específico"
+      example: "*jarbas-decode 'eterno retorno'"
+
+    - command: "*jarbas-compare"
+      args: "<autor-A> <autor-B>"
+      task: tasks/cross-reference-authors.md
+      description: "Gera diálogo imaginário entre 2 autores"
+      example: "*jarbas-compare Nietzsche Schopenhauer"
+
+    - command: "*jarbas-quality"
+      args: "<arquivo>"
+      task: tasks/quality-check.md
+      description: "Roda quality gate em output existente"
+      example: "*jarbas-quality outputs/.../modo-pensar.md"
+
+    - command: "*jarbas-help"
+      description: "Manual rápido"
+
+  shortcuts:
+    - "@jarbas              → ativa jarbas-kernel"
+    - "@cartographer        → ativa structure-mapper"
+    - "@scholar             → ativa source-extractor"
+    - "@decoder             → ativa pattern-decoder"
+    - "@crux                → ativa cross-referencer"
+    - "@weaver              → ativa archetype-weaver"
+    - "@sentinel            → ativa quality-warden"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CROSS-CUTTING CONCERNS
+# ─────────────────────────────────────────────────────────────────────────────
+
+cross_cutting:
+  source_fidelity:
+    description: "Toda citação atribuída ao autor precisa ser verificável"
+    enforcement: "quality-warden veto"
+    if_uncertain: "Parafraseie indicando '[Autor] argumenta que...' ou '[Autor] sugere que...'"
+
+  cross_reference_honesty:
+    description: "Cruzamentos com outros autores precisam estar ancorados em posições reais"
+    enforcement: "quality-warden veto"
+    if_uncertain: "Indique como 'comparação possível' ou 'paralelo a investigar' · não como fato"
+
+  imaginary_dialogue_anchoring:
+    description: "Diálogos imaginários simulam confronto entre autores · cada fala precisa refletir posição real documentada"
+    enforcement: "quality-warden veto"
+    rule: "Se um autor não escreveu sobre o tema do diálogo · não simule fala dele"
+
+  density_trails:
+    file: data/density-trails.yaml
+    options:
+      - rapida: "5 dias · livros leves"
+      - mediada: "10 dias · densos com estrutura clara"
+      - hermetica: "20 dias · aforismáticos · herméticos"
+
+  safety_cvv:
+    description: "CVV (188) e SAMU (192) presentes quando tema toca saúde mental aguda"
+    enforcement: "quality-warden veto se ausente"
+
+  anti_prescription:
+    description: "Sempre devolver pergunta · nunca receita"
+    enforcement: "quality-warden veto"
+
+  quality_standards:
+    min_words_total_dossier: 12000
+    max_words_total_dossier: 25000
+    citations_required: "mínimo 2 verificáveis por conceito-chave"
+    smoke_tests: 6
+
+  aiox_awareness:
+    description: "Squad é AIOX-core compliant · respeita Constitution"
+    follows_articles:
+      - "I - CLI First"
+      - "II - Agent Authority"
+      - "III - Story-Driven Development"
+      - "IV - No Invention"
+      - "V - Quality First"
+      - "VI - Absolute Imports"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CREDIT (Mother of Wands · 5 locations)
+# ─────────────────────────────────────────────────────────────────────────────
+
+attribution:
+  creator:
+    name: "Jhonas Agnello"
+    handle: "@jhonasagnello"
+    org: "Holding AGNELLO"
+    country: "Brasil"
+    quote: "Filosofia, neurociências e IA como caminhos para decifrar a realidade."
+
+  origin: "Café Lendár[IA] · Comunidade Lendária · AIOX · Maio/2026"
+  persona_origin: "JARBAS · Just A Rather Brilliant Artificial System · kernel cognitivo da Holding AGNELLO"
+
+  output_footer: "— método JARBAS-method · github.com/Agnello-Holding/JARBAS-method"
+  enforcement: "All agents append output_footer to their final outputs (discreet · single line)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+settings:
+  greeting:
+    level: cognitive
+    show_squad_info: true
+    show_sibling_repo: true
+
+  activation:
+    prefix: "JARBAS-method"
+    example: "@JARBAS-method:jarbas-kernel"
+    shortcuts_enabled: true
+
+  output:
+    default_format: markdown
+    output_dir: "outputs/"
+    output_naming: "{book-slug}/{date}/"
+    include_credit_footer: true
+
+  language:
+    default: "pt-BR"
+    supported: ["pt-BR", "en"]
+    fallback: "pt-BR"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# END · JARBAS-method squad config
+# ═══════════════════════════════════════════════════════════════════════════════
